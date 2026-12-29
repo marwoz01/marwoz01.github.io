@@ -1,0 +1,104 @@
+/* The game's own site (scripts/sitePages.ts): its sky, its typeface, and slabs with a thick side, as on its screens. */
+@font-face { font-family: Rubik; font-weight: 500; font-display: swap; src: url(fonts/Rubik-Medium.ttf); }
+@font-face { font-family: Rubik; font-weight: 900; font-display: swap; src: url(fonts/Rubik-Black.ttf); }
+
+:root { --ink: #231a40; --muted: #5b5379; --accent: #e2583c; --accent-side: #93301d; --side: #bfbada; --hills: 300px; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  display: flex; flex-direction: column; min-height: 100vh; position: relative; z-index: 0;
+  font: 500 18px/1.6 Rubik, system-ui, sans-serif; color: var(--ink);
+  /* The game's clouds, beside what is written, on the sky of its meadow. */
+  background:
+    url(art/cloud-0.png) left -150px top -36px / 330px auto no-repeat,
+    url(art/cloud-1.png) right -230px top 560px / 330px auto no-repeat,
+    linear-gradient(#58b9ea, #aee0f1 54%, #fdf1cc) top / 100% calc(100% - var(--hills) * 0.8) no-repeat,
+    #fdf1cc;
+}
+
+h1, h2, .lead { font-weight: 900; line-height: 1.2; text-wrap: balance; }
+h1, h2 { letter-spacing: -0.01em; }
+p { text-wrap: pretty; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--accent-side); text-underline-offset: 3px; overflow-wrap: anywhere; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+/* Not known yet (store/site.json): must not go online like this. */
+mark { background: #ffe08a; color: inherit; padding: 0 0.2em; }
+
+header, main, footer { width: 100%; max-width: 1080px; margin-inline: auto; padding-inline: 20px; }
+header { display: flex; align-items: center; justify-content: flex-end; min-height: 84px; }
+.brand { margin-right: auto; }
+.brand img { width: 150px; }
+main { flex: 1; }
+
+.slab { display: inline-block; border-radius: 13px; background: #fff; box-shadow: 0 5px 0 var(--side); color: var(--ink); font-weight: 900; text-decoration: none; }
+.slab:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--side); }
+.language { padding: 6px 15px; font-size: 16px; }
+
+.hero { display: grid; justify-items: center; gap: 14px; text-align: center; }
+.hero .words { order: -1; max-width: 560px; }
+.hero h1 img { margin: 0 auto 14px; width: min(100%, 460px); }
+.hero .lead { margin-bottom: 14px; font-size: 27px; }
+.hero .words p + p { margin-top: 10px; }
+/* The sun behind the block, as on the game's icon. */
+.block { position: relative; width: min(84vw, 400px); }
+.block::before { content: ""; position: absolute; inset: 0 0 auto; aspect-ratio: 1; border-radius: 50%; background: #fff1bd; }
+.block img { position: relative; width: 78%; margin: 13% auto 0; }
+
+.lands { margin-top: 64px; }
+.lands h2 { text-align: center; font-size: 30px; }
+/* The path climbs, as on the game's map: from the meadow at the bottom up to space. */
+.lands ol { display: flex; flex-direction: column-reverse; max-width: 380px; margin: 30px auto 0; padding: 0; list-style: none; }
+.lands li { width: 168px; text-align: center; font-weight: 900; font-size: 17px; line-height: 1.2; }
+.lands li:nth-child(even) { align-self: flex-end; }
+.lands li:not(:first-child) { margin-bottom: -84px; }
+.lands img { margin-bottom: 4px; }
+
+.sheet { max-width: 720px; margin: 64px auto 0; padding: 30px 34px 34px; border-radius: 26px; background: #fff; box-shadow: 0 9px 0 var(--side); scroll-margin-top: 20px; }
+.sheet h1 { font-size: 36px; }
+.sheet h2 { font-size: 30px; }
+.sheet p { margin-top: 12px; }
+/* The address stays on one line: its size follows how many letters it has and the room left beside the edges (--edges). */
+.write { --edges: 160px; margin: 4px 0 12px; padding: 11px 22px 12px; border-radius: 15px; background: var(--accent); box-shadow: 0 6px 0 var(--accent-side); color: #fff; font-size: clamp(13px, calc((100vw - var(--edges)) / (var(--letters) * 0.63)), 20px); }
+.write:active { box-shadow: 0 2px 0 var(--accent-side); }
+mark.write { background: #ffe08a; color: var(--ink); box-shadow: 0 6px 0 #bd7c0c; }
+
+.privacy .sheet { margin-top: 12px; }
+.privacy .sheet h2 { margin-top: 26px; font-size: 20px; }
+.privacy .sheet h2 + p { margin-top: 5px; }
+.date { color: var(--muted); font-size: 16px; }
+
+/* The meadow the page stands on. */
+footer { position: relative; max-width: none; margin-top: 40px; padding-block: 160px 30px; }
+footer::before {
+  content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: var(--hills);
+  background: url(art/hills.webp) center bottom / max(100%, 2333px) auto no-repeat;
+  -webkit-mask-image: linear-gradient(transparent, #000 34%); mask-image: linear-gradient(transparent, #000 34%);
+}
+footer nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 28px; }
+footer a { color: #17330a; font-weight: 900; }
+
+@media (min-width: 860px) {
+  body { background-position: left -190px top 96px, right -170px top 450px, top, 0 0; background-size: 420px auto, 420px auto, 100% calc(100% - var(--hills) * 0.8), auto; }
+  .hero { grid-template-columns: 400px 1fr; align-items: center; gap: 56px; text-align: left; padding-top: 10px; }
+  .hero .words { order: 0; }
+  .hero h1 img { margin-inline: 0; width: 460px; }
+  .lands ol { flex-direction: row; justify-content: center; max-width: none; margin-top: 10px; padding-top: 110px; }
+  .lands li, .lands li:nth-child(even) { flex: 0 1 168px; align-self: auto; margin-bottom: 0; }
+  .lands li:nth-child(2) { transform: translateY(-18px); }
+  .lands li:nth-child(3) { transform: translateY(-36px); }
+  .lands li:nth-child(4) { transform: translateY(-54px); }
+  .lands li:nth-child(5) { transform: translateY(-72px); }
+  .lands li:nth-child(6) { transform: translateY(-90px); }
+  .lands li:nth-child(7) { transform: translateY(-108px); }
+}
+@media (max-width: 480px) {
+  body { font-size: 17px; }
+  .sheet { padding: 24px 22px 28px; }
+  .sheet h1 { font-size: 30px; }
+  .write { --edges: 112px; padding-inline: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .block img { animation: hover 6s ease-in-out infinite; }
+  @keyframes hover { 50% { transform: translateY(-9px); } }
+}
